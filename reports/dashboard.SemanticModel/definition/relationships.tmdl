@@ -1,0 +1,19 @@
+relationship AutoDetected_da0a577b-b1c9-47ab-8e72-7555cc1debca
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_annual_metrics.Column1
+	toColumn: fact_fuel_performance.Column1
+
+relationship AutoDetected_a17c14e9-ff24-4a91-8794-fa1e55db5215
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_annual_metrics.Column1
+	toColumn: fact_model_profitability.Column1
+
+relationship AutoDetected_e6f33905-574d-4d50-98ff-e54213961021
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_fuel_performance.Column1
+	toColumn: fact_model_profitability.Column1
+

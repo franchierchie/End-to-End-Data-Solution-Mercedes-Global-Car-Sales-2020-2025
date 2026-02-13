@@ -1,0 +1,70 @@
+table fact_annual_metrics
+	lineageTag: 1d7d0646-ec48-4eff-8554-15c53c0a7001
+
+	column Column1
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c1fab21-557e-439d-9f80-d53ab2c996a2
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c9b064a-8acc-4a8e-a6ba-3e22c3cd06e7
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column total_units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 99053027-d777-4068-9c96-65b381f5a488
+		summarizeBy: sum
+		sourceColumn: total_units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue
+		dataType: int64
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 71eb07eb-12f4-414c-a02f-8e22aeb90f01
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_price
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 79684b20-f864-4e23-8ce6-a353f72aea5d
+		summarizeBy: sum
+		sourceColumn: avg_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_YoY_grouth_pct
+		dataType: double
+		lineageTag: ea21f2d2-e6ca-471c-9e70-66d90bc9a4eb
+		summarizeBy: sum
+		sourceColumn: revenue_YoY_grouth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_annual_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\franc\Documents\AaCursos\data_projects\EDAs\mercedes_global_car_sales_2020_2025\reports\fact_annual_metrics.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"", Int64.Type}, {"Year", Int64.Type}, {"total_units_sold", Int64.Type}, {"total_revenue", Int64.Type}, {"avg_price", type number}, {"revenue_YoY_grouth_pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,79 @@
+table fact_fuel_performance
+	lineageTag: 9f007dbd-dc69-460f-b325-afdb9d66dba7
+
+	column Column1
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f43d38f-c435-4d17-bc6c-8c8e97614d3c
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fc3fb6a-58db-4ad2-b741-0b6609c4d9e1
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Fuel Type'
+		dataType: string
+		lineageTag: b9bb7c84-1781-458e-8c45-7417240d48b7
+		summarizeBy: none
+		sourceColumn: Fuel Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bb0fb08-6f3e-4794-b7b3-80d4712165c8
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_price
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e43076e3-4f70-4cbd-bd91-4e612a06451d
+		summarizeBy: sum
+		sourceColumn: avg_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_horsepower
+		dataType: double
+		lineageTag: f3ca4c34-ce09-49b3-a61a-ba4b17c1cd1c
+		summarizeBy: sum
+		sourceColumn: avg_horsepower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_share_pct
+		dataType: double
+		lineageTag: f95eb4b7-fa4b-47e5-8109-6c883d9f4e48
+		summarizeBy: sum
+		sourceColumn: market_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_fuel_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\franc\Documents\AaCursos\data_projects\EDAs\mercedes_global_car_sales_2020_2025\reports\fact_fuel_performance.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"", Int64.Type}, {"Year", Int64.Type}, {"Fuel Type", type text}, {"units_sold", Int64.Type}, {"avg_price", type number}, {"avg_horsepower", type number}, {"market_share_pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,77 @@
+table fact_model_profitability
+	lineageTag: 4a7727f1-1858-4cd2-bd8d-2ddcbabcc788
+
+	column Column1
+		dataType: int64
+		formatString: 0
+		lineageTag: e3400b96-aa6b-4a1c-8b10-0d7c429e3fdb
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bb66b29-b256-4f92-a6fd-12ad7624268f
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Model
+		dataType: string
+		lineageTag: 8409b60f-4b13-445d-9219-1aa47e347ca3
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Body Type'
+		dataType: string
+		lineageTag: a6b20fb7-907c-4d8c-89ac-1f5bff720896
+		summarizeBy: none
+		sourceColumn: Body Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 35806400-3802-4fc7-bc9e-811761f05340
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue
+		dataType: int64
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 134af413-a619-49e8-a67e-10d06777f816
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_horsepower
+		dataType: double
+		lineageTag: 36e603bb-64e3-413d-bba1-4c653fb7ee53
+		summarizeBy: sum
+		sourceColumn: avg_horsepower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_model_profitability = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\franc\Documents\AaCursos\data_projects\EDAs\mercedes_global_car_sales_2020_2025\reports\fact_model_profitability.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"", Int64.Type}, {"Year", Int64.Type}, {"Model", type text}, {"Body Type", type text}, {"units_sold", Int64.Type}, {"total_revenue", Int64.Type}, {"avg_horsepower", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

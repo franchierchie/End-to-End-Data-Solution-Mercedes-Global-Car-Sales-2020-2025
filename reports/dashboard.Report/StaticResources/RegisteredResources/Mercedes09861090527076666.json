@@ -1,0 +1,245 @@
+{
+  "name": "Mercedes",
+  "dataColors": [
+    "#2978BD",
+    "#788084",
+    "#00A19B",
+    "#CC0000",
+    "#8B7355",
+    "#333F47",
+    "#346888",
+    "#27343C"
+  ],
+  "foreground": "#FFFFFF",
+  "foregroundNeutralSecondary": "#A4AAAE",
+  "foregroundNeutralTertiary": "#979593",
+  "background": "#000000",
+  "backgroundLight": "#3B3A39",
+  "backgroundNeutral": "#0B1F2A",
+  "tableAccent": "#2878BD",
+  "maximum": "#2878BD",
+  "center": "#FCB714",
+  "minimum": "#D0E4F5",
+  "hyperlink": "#2878BD",
+  "visitedHyperlink": "#D0E4F5",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Arial",
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontFace": "Arial",
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontFace": "Arial",
+      "color": "#FFFFFF"
+    },
+    "label": {
+      "fontFace": "Arial",
+      "color": "#FFFFFF"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            }
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "border": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            }
+          }
+        ],
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0,
+            "border": true,
+            "borderColor": {
+              "solid": {
+                "color": "#979593"
+              }
+            },
+            "checkboxAndApplyColor": {
+              "solid": {
+                "color": "#00A19B"
+              }
+            }
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Applied",
+            "transparency": 0,
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#605E5C"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#979593"
+              }
+            },
+            "border": true
+          },
+          {
+            "$id": "Available",
+            "transparency": 0,
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#3a3a3a"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#979593"
+              }
+            },
+            "border": true
+          }
+        ],
+        "visualTooltip": [
+          {
+            "themedBackground": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            }
+          }
+        ],
+        "visualHeaderTooltip": [
+          {
+            "themedBackground": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "color": {
+              "solid": {
+                "color": "#333F47"
+              }
+            },
+            "show": true,
+            "radius": 8
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "background": {
+              "solid": {
+                "color": "#3a3a3a"
+              }
+            }
+          }
+        ],
+        "numericInputStyle": [
+          {
+            "background": {
+              "solid": {
+                "color": "#3a3a3a"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "keyDriversVisual": {
+      "*": {
+        "keyInfluencersVisual": [
+          {
+            "canvasColor": {
+              "solid": {
+                "color": "#3B3A39"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "transparency": 0,
+            "color": {
+              "solid": {
+                "color": "#0B1F2A"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "bad": "#CC0000",
+  "neutral": "#A4AAAE",
+  "good": "#00A19B"
+}

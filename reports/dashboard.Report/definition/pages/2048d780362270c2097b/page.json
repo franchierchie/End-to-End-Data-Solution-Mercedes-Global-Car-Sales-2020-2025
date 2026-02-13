@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "2048d780362270c2097b",
+  "displayName": "Model & Body Strategy",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "8b07d64274c2a23a29bc",
+    "type": "Default",
+    "parameters": []
+  }
+}
